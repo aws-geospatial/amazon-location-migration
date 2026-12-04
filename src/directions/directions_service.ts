@@ -20,7 +20,15 @@ import {
 
 import { encodeFromLngLatArray } from "@aws/polyline";
 
-import { DirectionsStatus, MigrationLatLng, MigrationLatLngBounds, VehicleType } from "../common";
+import {
+  convertAmazonErrorToGoogle,
+  DIRECTIONS_ERROR_CODES,
+  DirectionsStatus,
+  MapsNetworkErrorEndpoint,
+  MigrationLatLng,
+  MigrationLatLngBounds,
+  VehicleType,
+} from "../common";
 import { UnitSystem, TravelMode } from "./defines";
 import { MigrationPlacesService } from "../places";
 import {
@@ -33,6 +41,7 @@ import {
   populateTravelModeOption,
   populateTransitOptions,
   getManeuver,
+  getRouteSummary,
   getUnitSystem,
 } from "./helpers";
 
@@ -199,9 +208,13 @@ export class MigrationDirectionsService {
                         .catch((error) => {
                           console.error(error);
 
-                          reject({
-                            status: DirectionsStatus.UNKNOWN_ERROR,
-                          });
+                          reject(
+                            convertAmazonErrorToGoogle(
+                              error,
+                              MapsNetworkErrorEndpoint.DIRECTIONS_ROUTE,
+                              DIRECTIONS_ERROR_CODES,
+                            ),
+                          );
                         });
                     } else {
                       input.Waypoints = waypointResponses.map((locationResponse, index) => {
@@ -230,9 +243,13 @@ export class MigrationDirectionsService {
                   .catch((error) => {
                     console.error(error);
 
-                    reject({
-                      status: DirectionsStatus.UNKNOWN_ERROR,
-                    });
+                    reject(
+                      convertAmazonErrorToGoogle(
+                        error,
+                        MapsNetworkErrorEndpoint.DIRECTIONS_ROUTE,
+                        DIRECTIONS_ERROR_CODES,
+                      ),
+                    );
                   });
               } else {
                 // Call Amazon Location RouteCalculation API without waypoints
@@ -251,17 +268,15 @@ export class MigrationDirectionsService {
             .catch((error) => {
               console.error(error);
 
-              reject({
-                status: DirectionsStatus.UNKNOWN_ERROR,
-              });
+              reject(
+                convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.DIRECTIONS_ROUTE, DIRECTIONS_ERROR_CODES),
+              );
             });
         })
         .catch((error) => {
           console.error(error);
 
-          reject({
-            status: DirectionsStatus.UNKNOWN_ERROR,
-          });
+          reject(convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.DIRECTIONS_ROUTE, DIRECTIONS_ERROR_CODES));
         });
     });
   }
@@ -288,7 +303,7 @@ export class MigrationDirectionsService {
    */
   private _executeRouteCalculation(
     resolve: (value: google.maps.DirectionsResult) => void,
-    reject: (reason?: { status: google.maps.DirectionsStatus }) => void,
+    reject: (reason?: Error) => void,
     input: CalculateRoutesRequest,
     options: google.maps.DirectionsRequest,
     originResponse: ParseOrFindLocationResponse,
@@ -323,9 +338,7 @@ export class MigrationDirectionsService {
       .catch((error) => {
         console.error(error);
 
-        reject({
-          status: DirectionsStatus.UNKNOWN_ERROR,
-        });
+        reject(convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.DIRECTIONS_ROUTE, DIRECTIONS_ERROR_CODES));
       });
   }
 
@@ -599,64 +612,8 @@ export class MigrationDirectionsService {
     };
   }
 
-  /**
-   * Gets a summary string of the route based on major road or route names.
-   *
-   * Behavior:
-   *
-   * - Returns empty string if no road labels exist or no valid road names are found
-   * - Returns a single road name if only one valid road name exists
-   * - Returns a single road name if first and last valid road names are identical
-   * - Returns "Road A and Road B" format when first and last valid road names are different
-   *
-   * Examples:
-   *
-   * - [null, "Second", "Third"] -> "Second and Third"
-   * - ["First", null, "Third"] -> "First and Third"
-   * - [null, "Same", "Same"] -> "Same"
-   * - ["Only"] -> "Only"
-   * - [null, undefined, "Valid"] -> "Valid"
-   * - [null, undefined] -> ""
-   *
-   * @param route The route containing MajorRoadLabels
-   * @returns Formatted summary string of the route
-   */
   private _getSummary(route: Route): string {
-    // For transit routes, summarize using the transit line names across all legs
-    const transitLegs = route.Legs?.filter((leg) => leg.TransitLegDetails);
-    if (transitLegs?.length) {
-      const lineNames = transitLegs
-        .map((leg) => leg.TransitLegDetails.Transport?.RouteName || leg.TransitLegDetails.Transport?.LongRouteName)
-        .filter(Boolean);
-      return lineNames.length ? lineNames.join(", ") : "";
-    }
-
-    if (!route.MajorRoadLabels) {
-      return "";
-    }
-
-    // Get valid road or route names, filtering out undefined/null values
-    const validRoads = route.MajorRoadLabels.map((label) => label?.RoadName?.Value || label?.RouteNumber?.Value).filter(
-      (roadName) => roadName,
-    );
-
-    if (!validRoads.length) {
-      return "";
-    }
-
-    if (validRoads.length === 1) {
-      return validRoads[0];
-    }
-
-    const firstValidRoad = validRoads[0];
-    const lastValidRoad = validRoads[validRoads.length - 1];
-
-    if (firstValidRoad === lastValidRoad) {
-      return firstValidRoad;
-    }
-
-    // Return combination of first and last valid roads
-    return `${firstValidRoad} and ${lastValidRoad}`;
+    return getRouteSummary(route);
   }
 
   private _buildTransitDetails(transitLegDetails: RouteTransitLegDetails): google.maps.TransitDetails {

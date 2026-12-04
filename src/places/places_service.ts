@@ -12,10 +12,13 @@ import {
 } from "@aws-sdk/client-geo-places";
 
 import {
+  convertAmazonErrorToGoogle,
   LatLngToLngLat,
+  MapsNetworkErrorEndpoint,
   MigrationCircle,
   MigrationLatLng,
   MigrationLatLngBounds,
+  PLACES_SERVICE_ERROR_CODES,
   PlacesServiceStatus,
 } from "../common";
 import { convertAmazonPlaceToGoogle, PlaceResult } from "./place_conversion";
@@ -143,7 +146,14 @@ class MigrationPlacesService {
       .catch((error) => {
         console.error(error);
 
-        callback([], PlacesServiceStatus.UNKNOWN_ERROR);
+        callback(
+          [],
+          convertAmazonErrorToGoogle(
+            error,
+            MapsNetworkErrorEndpoint.PLACES_FIND_PLACE_FROM_QUERY,
+            PLACES_SERVICE_ERROR_CODES,
+          ).code,
+        );
       });
   }
 
@@ -167,7 +177,10 @@ class MigrationPlacesService {
       .catch((error) => {
         console.error(error);
 
-        callback(null, PlacesServiceStatus.UNKNOWN_ERROR);
+        callback(
+          null,
+          convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.PLACES_DETAILS, PLACES_SERVICE_ERROR_CODES).code,
+        );
       });
   }
 
@@ -255,7 +268,11 @@ class MigrationPlacesService {
       .catch((error) => {
         console.error(error);
 
-        callback([], PlacesServiceStatus.UNKNOWN_ERROR);
+        callback(
+          [],
+          convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.PLACES_NEARBY_SEARCH, PLACES_SERVICE_ERROR_CODES)
+            .code,
+        );
       });
   }
 
@@ -339,7 +356,11 @@ class MigrationPlacesService {
       .catch((error) => {
         console.error(error);
 
-        callback([], PlacesServiceStatus.UNKNOWN_ERROR);
+        callback(
+          [],
+          convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.PLACES_SEARCH_TEXT, PLACES_SERVICE_ERROR_CODES)
+            .code,
+        );
       });
   }
 }

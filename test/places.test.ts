@@ -13,7 +13,14 @@ import {
   convertGooglePlaceTypeToAmazon,
   getAllAmazonPlaceTypesFromGoogle,
 } from "../src/places/index";
-import { MigrationCircle, MigrationLatLng, MigrationLatLngBounds, PlacesServiceStatus } from "../src/common";
+import {
+  MapsNetworkErrorEndpoint,
+  MigrationCircle,
+  MigrationLatLng,
+  MigrationLatLngBounds,
+  MigrationMapsServerError,
+  PlacesServiceStatus,
+} from "../src/common";
 
 // Spy on console.error so we can verify it gets called in error cases
 jest.spyOn(console, "error").mockImplementation(() => {});
@@ -3043,7 +3050,11 @@ test("searchByText should handle client error", (done) => {
   MigrationPlace.searchByText(request)
     .then(() => {})
     .catch((error) => {
-      expect(error.status).toStrictEqual(PlacesServiceStatus.UNKNOWN_ERROR);
+      // The mocked response makes the conversion code throw, which is reported as an unknown server error
+      expect(error).toBeInstanceOf(MigrationMapsServerError);
+      expect(error.code).toStrictEqual("UNKNOWN");
+      expect(error.endpoint).toStrictEqual(MapsNetworkErrorEndpoint.PLACES_SEARCH_TEXT);
+      expect(error.status).toStrictEqual("UNKNOWN");
       expect(console.error).toHaveBeenCalledTimes(1);
 
       // Signal the unit test is complete
@@ -3149,7 +3160,11 @@ test("fetchFields should handle client error", (done) => {
     })
     .then(() => {})
     .catch((error) => {
-      expect(error.status).toStrictEqual(PlacesServiceStatus.UNKNOWN_ERROR);
+      // The mocked response makes the conversion code throw, which is reported as an unknown server error
+      expect(error).toBeInstanceOf(MigrationMapsServerError);
+      expect(error.code).toStrictEqual("UNKNOWN");
+      expect(error.endpoint).toStrictEqual(MapsNetworkErrorEndpoint.PLACES_GET_PLACE);
+      expect(error.status).toStrictEqual("UNKNOWN");
       expect(console.error).toHaveBeenCalledTimes(1);
 
       // Signal the unit test is complete
@@ -3441,7 +3456,11 @@ test("searchNearby should handle client error", (done) => {
   MigrationPlace.searchNearby(request)
     .then(() => {})
     .catch((error) => {
-      expect(error.status).toStrictEqual(PlacesServiceStatus.UNKNOWN_ERROR);
+      // The mocked response makes the conversion code throw, which is reported as an unknown server error
+      expect(error).toBeInstanceOf(MigrationMapsServerError);
+      expect(error.code).toStrictEqual("UNKNOWN");
+      expect(error.endpoint).toStrictEqual(MapsNetworkErrorEndpoint.PLACES_NEARBY_SEARCH);
+      expect(error.status).toStrictEqual("UNKNOWN");
       expect(console.error).toHaveBeenCalledTimes(1);
 
       // Signal the unit test is complete

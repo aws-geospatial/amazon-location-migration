@@ -23,7 +23,12 @@ import {
   ParseOrFindLocationResponse,
 } from "./helpers";
 
-import { createBoundsFromPositions } from "../common";
+import {
+  convertAmazonErrorToGoogle,
+  createBoundsFromPositions,
+  DISTANCE_MATRIX_ERROR_CODES,
+  MapsNetworkErrorEndpoint,
+} from "../common";
 import { LngLat } from "maplibre-gl";
 
 // formatted_address needed for originAddresses and destinationAddresses
@@ -98,25 +103,33 @@ export class MigrationDistanceMatrixService {
                 .catch((error) => {
                   console.error(error);
 
-                  reject({
-                    status: DistanceMatrixStatus.UNKNOWN_ERROR,
-                  });
+                  reject(
+                    convertAmazonErrorToGoogle(
+                      error,
+                      MapsNetworkErrorEndpoint.DISTANCE_MATRIX,
+                      DISTANCE_MATRIX_ERROR_CODES,
+                    ),
+                  );
                 });
             })
             .catch((error) => {
               console.error(error);
 
-              reject({
-                status: DistanceMatrixStatus.UNKNOWN_ERROR,
-              });
+              reject(
+                convertAmazonErrorToGoogle(
+                  error,
+                  MapsNetworkErrorEndpoint.DISTANCE_MATRIX,
+                  DISTANCE_MATRIX_ERROR_CODES,
+                ),
+              );
             });
         })
         .catch((error) => {
           console.error(error);
 
-          reject({
-            status: DistanceMatrixStatus.UNKNOWN_ERROR,
-          });
+          reject(
+            convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.DISTANCE_MATRIX, DISTANCE_MATRIX_ERROR_CODES),
+          );
         });
     });
   }

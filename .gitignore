@@ -10,6 +10,8 @@
 /examples/config.json
 index.html
 google.html
+# the examples landing page is hand-written, not generated from a template
+!/examples/landing/index.html
 # special-case to ignore generated js files for npm loader example
 /examples/vanilla/npmLoader/exampleGoogle.js
 /examples/vanilla/npmLoader/example.js

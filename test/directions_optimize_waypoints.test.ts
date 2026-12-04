@@ -3,7 +3,7 @@
 
 import { MigrationDirectionsService, TravelMode } from "../src/directions";
 import { MigrationPlacesService } from "../src/places";
-import { MigrationLatLng, DirectionsStatus } from "../src/common";
+import { MigrationLatLng, DirectionsStatus, MapsNetworkErrorEndpoint, MigrationMapsServerError } from "../src/common";
 import {
   CalculateRoutesCommand,
   CalculateRoutesRequest,
@@ -387,10 +387,11 @@ describe("directionsService route waypoint optimization tests", () => {
       // Verify error was logged
       expect(consoleErrorSpy).toHaveBeenCalledWith(expect.any(Error));
 
-      // Verify the promise was rejected
-      expect(error).toEqual({
-        status: DirectionsStatus.UNKNOWN_ERROR,
-      });
+      // Verify the promise was rejected with a Google error, keeping the status
+      expect(error).toBeInstanceOf(MigrationMapsServerError);
+      expect(error.code).toStrictEqual(DirectionsStatus.UNKNOWN_ERROR);
+      expect(error.endpoint).toStrictEqual(MapsNetworkErrorEndpoint.DIRECTIONS_ROUTE);
+      expect(error.status).toStrictEqual(DirectionsStatus.UNKNOWN_ERROR);
 
       // Clean up
       consoleErrorSpy.mockRestore();

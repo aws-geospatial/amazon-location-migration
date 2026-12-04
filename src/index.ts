@@ -14,42 +14,87 @@ import {
   UnitSystem,
   DistanceMatrixElementStatus,
   DistanceMatrixStatus,
+  MigrationDirectionalLocation,
+  MigrationRoute,
+  MigrationRouteLeg,
+  MigrationRouteLegStep,
+  MigrationRouteMatrix,
+  MigrationRouteMatrixItem,
+  MigrationRouteMatrixItemError,
+  MigrationRouteMatrixRow,
+  PolylineQuality,
+  RouteMatrixItemCondition,
+  RoutingPreference,
+  TrafficModel,
+  TransitRoutePreference,
 } from "./directions";
 import { MigrationGeocoder } from "./geocoder";
 import {
+  Animation,
+  CollisionBehavior,
   ColorScheme,
+  Containment,
   DirectionsStatus,
+  ExtraGeocodeComputation,
+  FeatureType,
+  GeocoderLocationType,
   GeocoderStatus,
+  MapsNetworkErrorEndpoint,
+  MapTypeControlStyle,
   MapTypeId,
+  MaxZoomStatus,
   MigrationCircle,
   MigrationControlPosition,
   MigrationLatLng,
+  MigrationLatLngAltitude,
   MigrationLatLngBounds,
+  MigrationMapsNetworkError,
+  MigrationMapsRequestError,
+  MigrationMapsServerError,
   MigrationMVCObject,
   MigrationPoint,
   MigrationSize,
   PlacesServiceStatus,
+  RenderingType,
+  SpatialRelationship,
+  StrokePosition,
+  SymbolPath,
   VehicleType,
 } from "./common";
 import {
   MigrationInfoWindow,
   MigrationMap,
   MigrationMarker,
+  MigrationPinElement,
+  MigrationPolygon,
   MigrationPolyline,
+  MigrationRectangle,
   MigrationTrafficLayer,
   MigrationTransitLayer,
 } from "./maps";
 import {
   AddressComponent,
+  BusinessStatus,
+  EVConnectorType,
+  FuelType,
   MigrationAutocomplete,
   MigrationAutocompleteService,
+  MigrationAutocompleteSessionToken,
+  MigrationAutocompleteSuggestion,
+  MigrationFormattableText,
   MigrationPlace,
+  MigrationPlacePrediction,
   MigrationPlacesService,
   MigrationSearchBox,
+  MigrationStringRange,
   OpeningHours,
   OpeningHoursPeriod,
   OpeningHoursPoint,
   PlusCode,
+  PriceLevel,
+  RankBy,
+  SearchByTextRankPreference,
+  SearchNearbyRankPreference,
 } from "./places";
 import { addListener, addListenerOnce, removeListener } from "./events";
 import { MigrationEncoding, MigrationSpherical, MigrationPoly } from "./geometry";
@@ -98,12 +143,15 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
   // Pass our GeoPlaces/Routes clients to our migration services
   MigrationAutocomplete.prototype._client = placesClient;
   MigrationAutocompleteService.prototype._client = placesClient;
+  MigrationAutocompleteSuggestion._client = placesClient;
   MigrationGeocoder.prototype._client = placesClient;
   MigrationPlace._client = placesClient;
   MigrationPlacesService.prototype._client = placesClient;
   MigrationSearchBox.prototype._client = placesClient;
   MigrationDirectionsService.prototype._client = routesClient;
   MigrationDistanceMatrixService.prototype._client = routesClient;
+  MigrationRoute._client = routesClient;
+  MigrationRouteMatrix._client = routesClient;
 
   // Additionally, we need to create a places service for our directions service and distance matrix
   // service to use, since it can optionally be passed source/destinations that are string queries
@@ -115,6 +163,8 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
   MigrationDirectionsService.prototype._placesService = new MigrationPlacesService();
   MigrationDistanceMatrixService.prototype._placesService = new MigrationPlacesService();
   MigrationGeocoder.prototype._placesService = new MigrationPlacesService();
+  MigrationRoute._placesService = new MigrationPlacesService();
+  MigrationRouteMatrix._placesService = new MigrationPlacesService();
 
   // Create the Google Maps namespace with our migration classes
   // eslint-disable-next-line  @typescript-eslint/no-explicit-any
@@ -122,33 +172,69 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
     maps: {
       Circle: MigrationCircle,
       LatLng: MigrationLatLng,
+      LatLngAltitude: MigrationLatLngAltitude,
       LatLngBounds: MigrationLatLngBounds,
+      MapsNetworkError: MigrationMapsNetworkError,
+      MapsNetworkErrorEndpoint: MapsNetworkErrorEndpoint,
+      MapsRequestError: MigrationMapsRequestError,
+      MapsServerError: MigrationMapsServerError,
       Point: MigrationPoint,
       Size: MigrationSize,
+      SymbolPath: SymbolPath,
 
       ColorScheme: ColorScheme,
+      FeatureType: FeatureType,
       Map: MigrationMap,
+      MapTypeControlStyle: MapTypeControlStyle,
       MapTypeId: MapTypeId,
+      MaxZoomStatus: MaxZoomStatus,
+      RenderingType: RenderingType,
+      StrokePosition: StrokePosition,
+      Animation: Animation,
+      CollisionBehavior: CollisionBehavior,
       Marker: MigrationMarker,
       marker: {
         AdvancedMarkerElement: MigrationMarker,
+        PinElement: MigrationPinElement,
       },
       InfoWindow: MigrationInfoWindow,
       ControlPosition: MigrationControlPosition,
+      Polygon: MigrationPolygon,
       Polyline: MigrationPolyline,
+      Rectangle: MigrationRectangle,
 
       DirectionsRenderer: MigrationDirectionsRenderer,
       DirectionsService: MigrationDirectionsService,
       DistanceMatrixService: MigrationDistanceMatrixService,
       DirectionsStatus: DirectionsStatus,
+      TrafficModel: TrafficModel,
+      TransitRoutePreference: TransitRoutePreference,
       TravelMode: TravelMode,
       VehicleType: VehicleType,
       UnitSystem: UnitSystem,
       DistanceMatrixElementStatus: DistanceMatrixElementStatus,
       DistanceMatrixStatus: DistanceMatrixStatus,
 
+      routes: {
+        DirectionalLocation: MigrationDirectionalLocation,
+        PolylineQuality: PolylineQuality,
+        Route: MigrationRoute,
+        RouteLeg: MigrationRouteLeg,
+        RouteLegStep: MigrationRouteLegStep,
+        RouteMatrix: MigrationRouteMatrix,
+        RouteMatrixItem: MigrationRouteMatrixItem,
+        RouteMatrixItemCondition: RouteMatrixItemCondition,
+        RouteMatrixItemError: MigrationRouteMatrixItemError,
+        RouteMatrixRow: MigrationRouteMatrixRow,
+        RoutingPreference: RoutingPreference,
+      },
+
+      Containment: Containment,
+      ExtraGeocodeComputation: ExtraGeocodeComputation,
       Geocoder: MigrationGeocoder,
+      GeocoderLocationType: GeocoderLocationType,
       GeocoderStatus: GeocoderStatus,
+      SpatialRelationship: SpatialRelationship,
 
       MVCObject: MigrationMVCObject,
 
@@ -159,14 +245,26 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
         AddressComponent: AddressComponent,
         Autocomplete: MigrationAutocomplete,
         AutocompleteService: MigrationAutocompleteService,
+        AutocompleteSessionToken: MigrationAutocompleteSessionToken,
+        AutocompleteSuggestion: MigrationAutocompleteSuggestion,
+        BusinessStatus: BusinessStatus,
+        EVConnectorType: EVConnectorType,
+        FormattableText: MigrationFormattableText,
+        FuelType: FuelType,
         OpeningHours: OpeningHours,
         OpeningHoursPeriod: OpeningHoursPeriod,
         OpeningHoursPoint: OpeningHoursPoint,
         Place: MigrationPlace,
+        PlacePrediction: MigrationPlacePrediction,
         PlacesService: MigrationPlacesService,
         PlacesServiceStatus: PlacesServiceStatus,
         PlusCode: PlusCode,
+        PriceLevel: PriceLevel,
+        RankBy: RankBy,
         SearchBox: MigrationSearchBox,
+        SearchByTextRankPreference: SearchByTextRankPreference,
+        SearchNearbyRankPreference: SearchNearbyRankPreference,
+        StringRange: MigrationStringRange,
       },
 
       event: {
@@ -190,10 +288,16 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
                 ColorScheme: ColorScheme,
                 ControlPosition: MigrationControlPosition,
                 LatLng: MigrationLatLng,
+                LatLngAltitude: MigrationLatLngAltitude,
                 LatLngBounds: MigrationLatLngBounds,
+                MapsNetworkError: MigrationMapsNetworkError,
+                MapsNetworkErrorEndpoint: MapsNetworkErrorEndpoint,
+                MapsRequestError: MigrationMapsRequestError,
+                MapsServerError: MigrationMapsServerError,
                 MVCObject: MigrationMVCObject,
                 Point: MigrationPoint,
                 Size: MigrationSize,
+                SymbolPath: SymbolPath,
                 event: {
                   addListener: addListener,
                   addListenerOnce: addListenerOnce,
@@ -204,20 +308,31 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
 
             case "geocoding":
               resolve({
+                Containment: Containment,
+                ExtraGeocodeComputation: ExtraGeocodeComputation,
                 Geocoder: MigrationGeocoder,
+                GeocoderLocationType: GeocoderLocationType,
                 GeocoderStatus: GeocoderStatus,
+                SpatialRelationship: SpatialRelationship,
               });
               break;
 
             case "maps":
               resolve({
                 Circle: MigrationCircle,
+                FeatureType: FeatureType,
                 InfoWindow: MigrationInfoWindow,
                 Map: MigrationMap,
+                MapTypeControlStyle: MapTypeControlStyle,
                 MapTypeId: MapTypeId,
+                MaxZoomStatus: MaxZoomStatus,
                 Point: MigrationPoint,
+                Polygon: MigrationPolygon,
                 Polyline: MigrationPolyline,
+                Rectangle: MigrationRectangle,
+                RenderingType: RenderingType,
                 Size: MigrationSize,
+                StrokePosition: StrokePosition,
                 TrafficLayer: MigrationTrafficLayer,
                 TransitLayer: MigrationTransitLayer,
               });
@@ -228,14 +343,28 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
                 AddressComponent: AddressComponent,
                 Autocomplete: MigrationAutocomplete,
                 AutocompleteService: MigrationAutocompleteService,
+                AutocompleteSessionToken: MigrationAutocompleteSessionToken,
+                AutocompleteSuggestion: MigrationAutocompleteSuggestion,
+                BusinessStatus: BusinessStatus,
+                Containment: Containment,
+                EVConnectorType: EVConnectorType,
+                FormattableText: MigrationFormattableText,
+                FuelType: FuelType,
                 Place: MigrationPlace,
+                PlacePrediction: MigrationPlacePrediction,
                 PlacesService: MigrationPlacesService,
                 PlacesServiceStatus: PlacesServiceStatus,
                 OpeningHours: OpeningHours,
                 OpeningHoursPeriod: OpeningHoursPeriod,
                 OpeningHoursPoint: OpeningHoursPoint,
                 PlusCode: PlusCode,
+                PriceLevel: PriceLevel,
+                RankBy: RankBy,
                 SearchBox: MigrationSearchBox,
+                SearchByTextRankPreference: SearchByTextRankPreference,
+                SearchNearbyRankPreference: SearchNearbyRankPreference,
+                SpatialRelationship: SpatialRelationship,
+                StringRange: MigrationStringRange,
               });
               break;
 
@@ -245,17 +374,33 @@ const migrationInit = async function (apiKey: string, region?: string, postMigra
                 DirectionsService: MigrationDirectionsService,
                 DistanceMatrixService: MigrationDistanceMatrixService,
                 DirectionsStatus: DirectionsStatus,
+                TrafficModel: TrafficModel,
+                TransitRoutePreference: TransitRoutePreference,
                 TravelMode: TravelMode,
                 VehicleType: VehicleType,
                 DistanceMatrixElementStatus: DistanceMatrixElementStatus,
                 DistanceMatrixStatus: DistanceMatrixStatus,
+                DirectionalLocation: MigrationDirectionalLocation,
+                PolylineQuality: PolylineQuality,
+                Route: MigrationRoute,
+                RouteLeg: MigrationRouteLeg,
+                RouteLegStep: MigrationRouteLegStep,
+                RouteMatrix: MigrationRouteMatrix,
+                RouteMatrixItem: MigrationRouteMatrixItem,
+                RouteMatrixItemCondition: RouteMatrixItemCondition,
+                RouteMatrixItemError: MigrationRouteMatrixItemError,
+                RouteMatrixRow: MigrationRouteMatrixRow,
+                RoutingPreference: RoutingPreference,
               });
               break;
 
             case "marker":
               resolve({
                 AdvancedMarkerElement: MigrationMarker,
+                Animation: Animation,
+                CollisionBehavior: CollisionBehavior,
                 Marker: MigrationMarker,
+                PinElement: MigrationPinElement,
                 Point: MigrationPoint,
                 Size: MigrationSize,
               });

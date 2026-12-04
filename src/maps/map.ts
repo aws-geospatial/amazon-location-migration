@@ -21,6 +21,7 @@ import {
   MapTypeId,
   MigrationLatLng,
   MigrationLatLngBounds,
+  RenderingType,
 } from "../common";
 import { PACKAGE_VERSION } from "../version";
 import { MapTypeControl } from "./map_type_control";
@@ -176,6 +177,11 @@ class MigrationMap {
 
   getMapTypeId() {
     return this.#mapTypeId;
+  }
+
+  // MapLibre always renders Amazon Location's vector tiles, so the map is always a vector map
+  getRenderingType() {
+    return RenderingType.VECTOR;
   }
 
   getTilt() {

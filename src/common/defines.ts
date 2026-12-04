@@ -45,6 +45,128 @@ export enum ColorScheme {
   LIGHT = "LIGHT",
 }
 
+// The numeric enums below (SymbolPath, MapTypeControlStyle, StrokePosition, Animation) use the values that Google's
+// Maps JavaScript API uses at runtime. Google's reference doesn't publish these numbers, and the numbers in
+// @types/google.maps are alphabetical placeholders that don't match Google's runtime values.
+
+// google.maps.SymbolPath
+export enum SymbolPath {
+  CIRCLE = 0,
+  FORWARD_CLOSED_ARROW = 1,
+  FORWARD_OPEN_ARROW = 2,
+  BACKWARD_CLOSED_ARROW = 3,
+  BACKWARD_OPEN_ARROW = 4,
+}
+
+// google.maps.MapsNetworkErrorEndpoint
+export enum MapsNetworkErrorEndpoint {
+  DIRECTIONS_ROUTE = "DIRECTIONS_ROUTE",
+  DISTANCE_MATRIX = "DISTANCE_MATRIX",
+  ELEVATION_ALONG_PATH = "ELEVATION_ALONG_PATH",
+  ELEVATION_LOCATIONS = "ELEVATION_LOCATIONS",
+  FLEET_ENGINE_GET_DELIVERY_VEHICLE = "FLEET_ENGINE_GET_DELIVERY_VEHICLE",
+  FLEET_ENGINE_GET_TRIP = "FLEET_ENGINE_GET_TRIP",
+  FLEET_ENGINE_GET_VEHICLE = "FLEET_ENGINE_GET_VEHICLE",
+  FLEET_ENGINE_LIST_DELIVERY_VEHICLES = "FLEET_ENGINE_LIST_DELIVERY_VEHICLES",
+  FLEET_ENGINE_LIST_TASKS = "FLEET_ENGINE_LIST_TASKS",
+  FLEET_ENGINE_LIST_VEHICLES = "FLEET_ENGINE_LIST_VEHICLES",
+  FLEET_ENGINE_SEARCH_TASKS = "FLEET_ENGINE_SEARCH_TASKS",
+  GEOCODER_GEOCODE = "GEOCODER_GEOCODE",
+  MAPS_MAX_ZOOM = "MAPS_MAX_ZOOM",
+  PLACES_AUTOCOMPLETE = "PLACES_AUTOCOMPLETE",
+  PLACES_DETAILS = "PLACES_DETAILS",
+  PLACES_FIND_PLACE_FROM_PHONE_NUMBER = "PLACES_FIND_PLACE_FROM_PHONE_NUMBER",
+  PLACES_FIND_PLACE_FROM_QUERY = "PLACES_FIND_PLACE_FROM_QUERY",
+  PLACES_GATEWAY = "PLACES_GATEWAY",
+  PLACES_GET_PLACE = "PLACES_GET_PLACE",
+  PLACES_LOCAL_CONTEXT_SEARCH = "PLACES_LOCAL_CONTEXT_SEARCH",
+  PLACES_NEARBY_SEARCH = "PLACES_NEARBY_SEARCH",
+  PLACES_SEARCH_TEXT = "PLACES_SEARCH_TEXT",
+  STREETVIEW_GET_PANORAMA = "STREETVIEW_GET_PANORAMA",
+}
+
+// google.maps.MapTypeControlStyle
+export enum MapTypeControlStyle {
+  DEFAULT = 0,
+  HORIZONTAL_BAR = 1,
+  DROPDOWN_MENU = 2,
+}
+
+// google.maps.RenderingType
+export enum RenderingType {
+  RASTER = "RASTER",
+  UNINITIALIZED = "UNINITIALIZED",
+  VECTOR = "VECTOR",
+}
+
+// google.maps.StrokePosition
+export enum StrokePosition {
+  CENTER = 0,
+  INSIDE = 1,
+  OUTSIDE = 2,
+}
+
+// google.maps.MaxZoomStatus
+export enum MaxZoomStatus {
+  ERROR = "ERROR",
+  OK = "OK",
+}
+
+// google.maps.FeatureType
+export enum FeatureType {
+  ADMINISTRATIVE_AREA_LEVEL_1 = "ADMINISTRATIVE_AREA_LEVEL_1",
+  ADMINISTRATIVE_AREA_LEVEL_2 = "ADMINISTRATIVE_AREA_LEVEL_2",
+  COUNTRY = "COUNTRY",
+  DATASET = "DATASET",
+  LOCALITY = "LOCALITY",
+  POSTAL_CODE = "POSTAL_CODE",
+  SCHOOL_DISTRICT = "SCHOOL_DISTRICT",
+}
+
+// google.maps.GeocoderLocationType
+export enum GeocoderLocationType {
+  APPROXIMATE = "APPROXIMATE",
+  GEOMETRIC_CENTER = "GEOMETRIC_CENTER",
+  RANGE_INTERPOLATED = "RANGE_INTERPOLATED",
+  ROOFTOP = "ROOFTOP",
+}
+
+// google.maps.Containment
+export enum Containment {
+  NEAR = "NEAR",
+  OUTSKIRTS = "OUTSKIRTS",
+  WITHIN = "WITHIN",
+}
+
+// google.maps.SpatialRelationship
+export enum SpatialRelationship {
+  ACROSS_THE_ROAD = "ACROSS_THE_ROAD",
+  AROUND_THE_CORNER = "AROUND_THE_CORNER",
+  BEHIND = "BEHIND",
+  BESIDE = "BESIDE",
+  DOWN_THE_ROAD = "DOWN_THE_ROAD",
+  NEAR = "NEAR",
+  WITHIN = "WITHIN",
+}
+
+// google.maps.ExtraGeocodeComputation
+export enum ExtraGeocodeComputation {
+  ADDRESS_DESCRIPTORS = "ADDRESS_DESCRIPTORS",
+}
+
+// google.maps.Animation
+export enum Animation {
+  BOUNCE = 1,
+  DROP = 2,
+}
+
+// google.maps.CollisionBehavior
+export enum CollisionBehavior {
+  OPTIONAL_AND_HIDES_LOWER_PRIORITY = "OPTIONAL_AND_HIDES_LOWER_PRIORITY",
+  REQUIRED = "REQUIRED",
+  REQUIRED_AND_HIDES_OPTIONAL = "REQUIRED_AND_HIDES_OPTIONAL",
+}
+
 // Migration version of google.maps.ControlPosition
 export const MigrationControlPosition = {
   TOP_LEFT: 1,

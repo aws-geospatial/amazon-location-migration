@@ -9,7 +9,17 @@ import {
   ReverseGeocodeRequest,
 } from "@aws-sdk/client-geo-places";
 
-import { GeocoderStatus, LatLngToLngLat, PlacesServiceStatus, MigrationLatLngBounds } from "./common";
+import {
+  convertAmazonErrorToGoogle,
+  convertStatusToGoogleError,
+  GEOCODER_ERROR_CODES,
+  GeocoderStatus,
+  LatLngToLngLat,
+  MapsNetworkErrorEndpoint,
+  PLACES_SERVICE_ERROR_CODES,
+  PlacesServiceStatus,
+  MigrationLatLngBounds,
+} from "./common";
 import { convertAmazonPlaceToGoogle, MigrationPlacesService } from "./places";
 
 class MigrationGeocoder {
@@ -67,13 +77,17 @@ class MigrationGeocoder {
           .catch((error) => {
             console.error(error);
 
+            const googleError = convertAmazonErrorToGoogle(
+              error,
+              MapsNetworkErrorEndpoint.GEOCODER_GEOCODE,
+              GEOCODER_ERROR_CODES,
+            );
+
             if (callback) {
-              callback(null, GeocoderStatus.UNKNOWN_ERROR);
+              callback(null, googleError.code);
             }
 
-            reject({
-              status: GeocoderStatus.UNKNOWN_ERROR,
-            });
+            reject(googleError);
           });
       });
     } else if (placeId) {
@@ -95,13 +109,19 @@ class MigrationGeocoder {
               results: googleResults,
             });
           } else {
+            // getDetails only reports a PlacesServiceStatus, so convert that into the matching GeocoderStatus error
+            const googleError = convertStatusToGoogleError(
+              status,
+              PLACES_SERVICE_ERROR_CODES,
+              MapsNetworkErrorEndpoint.GEOCODER_GEOCODE,
+              GEOCODER_ERROR_CODES,
+            );
+
             if (callback) {
-              callback(null, GeocoderStatus.UNKNOWN_ERROR);
+              callback(null, googleError.code);
             }
 
-            reject({
-              status: GeocoderStatus.UNKNOWN_ERROR,
-            });
+            reject(googleError);
           }
         });
       });
@@ -149,13 +169,17 @@ class MigrationGeocoder {
           .catch((error) => {
             console.error(error);
 
+            const googleError = convertAmazonErrorToGoogle(
+              error,
+              MapsNetworkErrorEndpoint.GEOCODER_GEOCODE,
+              GEOCODER_ERROR_CODES,
+            );
+
             if (callback) {
-              callback(null, GeocoderStatus.UNKNOWN_ERROR);
+              callback(null, googleError.code);
             }
 
-            reject({
-              status: GeocoderStatus.UNKNOWN_ERROR,
-            });
+            reject(googleError);
           });
       });
     }
