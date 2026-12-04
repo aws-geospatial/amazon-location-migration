@@ -38,18 +38,36 @@ test("importing the SDK should populate google.maps namespace for direct loading
   expect(google.maps).toHaveProperty("ColorScheme");
   expect(google.maps).toHaveProperty("ControlPosition");
   expect(google.maps).toHaveProperty("LatLng");
+  expect(google.maps).toHaveProperty("LatLngAltitude");
   expect(google.maps).toHaveProperty("LatLngBounds");
   expect(google.maps).toHaveProperty("MVCObject");
   expect(google.maps).toHaveProperty("Point");
   expect(google.maps).toHaveProperty("Size");
+  expect(google.maps).toHaveProperty("SymbolPath");
   expect(google.maps).toHaveProperty("event");
 
+  // Errors
+  expect(google.maps).toHaveProperty("MapsNetworkError");
+  expect(google.maps).toHaveProperty("MapsNetworkErrorEndpoint");
+  expect(google.maps).toHaveProperty("MapsRequestError");
+  expect(google.maps).toHaveProperty("MapsServerError");
+
   // Maps and controls (e.g. Markers)
+  expect(google.maps).toHaveProperty("FeatureType");
   expect(google.maps).toHaveProperty("Map");
+  expect(google.maps).toHaveProperty("MapTypeControlStyle");
   expect(google.maps).toHaveProperty("MapTypeId");
+  expect(google.maps).toHaveProperty("MaxZoomStatus");
+  expect(google.maps).toHaveProperty("RenderingType");
+  expect(google.maps).toHaveProperty("StrokePosition");
+  expect(google.maps).toHaveProperty("Animation");
+  expect(google.maps).toHaveProperty("CollisionBehavior");
   expect(google.maps).toHaveProperty("Marker");
   expect(google.maps.marker).toHaveProperty("AdvancedMarkerElement");
+  expect(google.maps.marker).toHaveProperty("PinElement");
+  expect(google.maps).toHaveProperty("Polygon");
   expect(google.maps).toHaveProperty("Polyline");
+  expect(google.maps).toHaveProperty("Rectangle");
 
   // Map layers
   expect(google.maps).toHaveProperty("TrafficLayer");
@@ -59,15 +77,36 @@ test("importing the SDK should populate google.maps namespace for direct loading
   expect(google.maps).toHaveProperty("DirectionsRenderer");
   expect(google.maps).toHaveProperty("DirectionsService");
   expect(google.maps).toHaveProperty("DirectionsStatus");
+  expect(google.maps).toHaveProperty("TrafficModel");
+  expect(google.maps).toHaveProperty("TransitRoutePreference");
   expect(google.maps).toHaveProperty("TravelMode");
   expect(google.maps).toHaveProperty("DistanceMatrixService");
   expect(google.maps).toHaveProperty("DistanceMatrixElementStatus");
   expect(google.maps).toHaveProperty("DistanceMatrixStatus");
 
+  // Routes library classes (google.maps.routes)
+  expect(google.maps.routes).toHaveProperty("PolylineQuality");
+  expect(google.maps.routes).toHaveProperty("Route");
+  expect(google.maps.routes).toHaveProperty("RouteMatrix");
+  expect(google.maps.routes).toHaveProperty("RouteMatrixItemCondition");
+  expect(google.maps.routes).toHaveProperty("RoutingPreference");
+
   // Places classes
   expect(google.maps.places).toHaveProperty("AddressComponent");
   expect(google.maps.places).toHaveProperty("Autocomplete");
   expect(google.maps.places).toHaveProperty("AutocompleteService");
+  expect(google.maps.places).toHaveProperty("AutocompleteSessionToken");
+  expect(google.maps.places).toHaveProperty("AutocompleteSuggestion");
+  expect(google.maps.places).toHaveProperty("BusinessStatus");
+  expect(google.maps.places).toHaveProperty("EVConnectorType");
+  expect(google.maps.places).toHaveProperty("FuelType");
+  expect(google.maps.places).toHaveProperty("PriceLevel");
+  expect(google.maps.places).toHaveProperty("RankBy");
+  expect(google.maps.places).toHaveProperty("SearchByTextRankPreference");
+  expect(google.maps.places).toHaveProperty("SearchNearbyRankPreference");
+  expect(google.maps.places).toHaveProperty("FormattableText");
+  expect(google.maps.places).toHaveProperty("PlacePrediction");
+  expect(google.maps.places).toHaveProperty("StringRange");
   expect(google.maps.places).toHaveProperty("OpeningHours");
   expect(google.maps.places).toHaveProperty("OpeningHoursPeriod");
   expect(google.maps.places).toHaveProperty("OpeningHoursPoint");
@@ -78,8 +117,12 @@ test("importing the SDK should populate google.maps namespace for direct loading
   expect(google.maps.places).toHaveProperty("SearchBox");
 
   // Geocoder classes
+  expect(google.maps).toHaveProperty("Containment");
+  expect(google.maps).toHaveProperty("ExtraGeocodeComputation");
   expect(google.maps).toHaveProperty("Geocoder");
+  expect(google.maps).toHaveProperty("GeocoderLocationType");
   expect(google.maps).toHaveProperty("GeocoderStatus");
+  expect(google.maps).toHaveProperty("SpatialRelationship");
 
   // Geometry classes
   expect(google.maps.geometry).toHaveProperty("encoding");
@@ -94,8 +137,29 @@ test("can dynamically import core classes", async () => {
   // eslint-disable-next-line  @typescript-eslint/no-explicit-any
   const google = (window as any).google;
 
-  const { ColorScheme, ControlPosition, LatLng, LatLngBounds, MVCObject, Point, Size, event } =
-    await google.maps.importLibrary("core");
+  const {
+    ColorScheme,
+    ControlPosition,
+    LatLng,
+    LatLngAltitude,
+    LatLngBounds,
+    MapsNetworkError,
+    MapsNetworkErrorEndpoint,
+    MapsRequestError,
+    MapsServerError,
+    MVCObject,
+    Point,
+    Size,
+    SymbolPath,
+    event,
+  } = await google.maps.importLibrary("core");
+
+  expect(LatLngAltitude).toBeDefined();
+  expect(MapsNetworkError).toBeDefined();
+  expect(MapsNetworkErrorEndpoint).toBeDefined();
+  expect(MapsRequestError).toBeDefined();
+  expect(MapsServerError).toBeDefined();
+  expect(SymbolPath).toBeDefined();
 
   expect(ColorScheme).toBeDefined();
   expect(ControlPosition).toBeDefined();
@@ -113,8 +177,33 @@ test("can dynamically import maps classes", async () => {
   // eslint-disable-next-line  @typescript-eslint/no-explicit-any
   const google = (window as any).google;
 
-  const { Circle, InfoWindow, Map, MapTypeId, Point, Polyline, Size, TrafficLayer, TransitLayer } =
-    await google.maps.importLibrary("maps");
+  const {
+    Circle,
+    FeatureType,
+    InfoWindow,
+    Map,
+    MapTypeControlStyle,
+    MapTypeId,
+    MaxZoomStatus,
+    Point,
+    Polygon,
+    Polyline,
+    Rectangle,
+    RenderingType,
+    Size,
+    StrokePosition,
+    TrafficLayer,
+    TransitLayer,
+  } = await google.maps.importLibrary("maps");
+
+  expect(FeatureType).toBeDefined();
+  expect(MapTypeControlStyle).toBeDefined();
+  expect(MaxZoomStatus).toBeDefined();
+  expect(RenderingType).toBeDefined();
+  expect(StrokePosition).toBeDefined();
+
+  expect(Polygon).toBeDefined();
+  expect(Rectangle).toBeDefined();
 
   expect(Circle).toBeDefined();
   expect(InfoWindow).toBeDefined();
@@ -135,15 +224,45 @@ test("can dynamically import places classes", async () => {
     AddressComponent,
     Autocomplete,
     AutocompleteService,
+    AutocompleteSessionToken,
+    AutocompleteSuggestion,
+    BusinessStatus,
+    Containment,
+    EVConnectorType,
+    FormattableText,
+    FuelType,
     OpeningHours,
     OpeningHoursPeriod,
     OpeningHoursPoint,
     Place,
+    PlacePrediction,
     PlacesService,
     PlacesServiceStatus,
     PlusCode,
+    PriceLevel,
+    RankBy,
     SearchBox,
+    SearchByTextRankPreference,
+    SearchNearbyRankPreference,
+    SpatialRelationship,
+    StringRange,
   } = await google.maps.importLibrary("places");
+
+  expect(BusinessStatus).toBeDefined();
+  expect(Containment).toBeDefined();
+  expect(EVConnectorType).toBeDefined();
+  expect(FuelType).toBeDefined();
+  expect(PriceLevel).toBeDefined();
+  expect(RankBy).toBeDefined();
+  expect(SearchByTextRankPreference).toBeDefined();
+  expect(SearchNearbyRankPreference).toBeDefined();
+  expect(SpatialRelationship).toBeDefined();
+
+  expect(AutocompleteSessionToken).toBeDefined();
+  expect(AutocompleteSuggestion.fetchAutocompleteSuggestions).toBeDefined();
+  expect(FormattableText).toBeDefined();
+  expect(PlacePrediction).toBeDefined();
+  expect(StringRange).toBeDefined();
 
   expect(AddressComponent).toBeDefined();
   expect(Autocomplete).toBeDefined();
@@ -170,7 +289,25 @@ test("can dynamically import routes classes", async () => {
     TravelMode,
     DistanceMatrixElementStatus,
     DistanceMatrixStatus,
+    PolylineQuality,
+    Route,
+    RouteMatrix,
+    RouteMatrixItemCondition,
+    RoutingPreference,
+    TrafficModel,
+    TransitRoutePreference,
   } = await google.maps.importLibrary("routes");
+
+  expect(PolylineQuality).toBeDefined();
+  expect(TrafficModel).toBeDefined();
+  expect(TransitRoutePreference).toBeDefined();
+
+  expect(Route).toBeDefined();
+  expect(Route.computeRoutes).toBeDefined();
+  expect(RouteMatrix).toBeDefined();
+  expect(RouteMatrix.computeRouteMatrix).toBeDefined();
+  expect(RouteMatrixItemCondition).toBeDefined();
+  expect(RoutingPreference).toBeDefined();
 
   expect(DirectionsRenderer).toBeDefined();
   expect(DirectionsService).toBeDefined();
@@ -185,9 +322,13 @@ test("can dynamically import marker classes", async () => {
   // eslint-disable-next-line  @typescript-eslint/no-explicit-any
   const google = (window as any).google;
 
-  const { AdvancedMarkerElement, Marker, Point, Size } = await google.maps.importLibrary("marker");
+  const { AdvancedMarkerElement, Animation, CollisionBehavior, Marker, PinElement, Point, Size } =
+    await google.maps.importLibrary("marker");
 
   expect(AdvancedMarkerElement).toBeDefined();
+  expect(Animation).toBeDefined();
+  expect(CollisionBehavior).toBeDefined();
+  expect(PinElement).toBeDefined();
   expect(Marker).toBeDefined();
   expect(Point).toBeDefined();
   expect(Size).toBeDefined();
@@ -197,10 +338,15 @@ test("can dynamically import geocoder classes", async () => {
   // eslint-disable-next-line  @typescript-eslint/no-explicit-any
   const google = (window as any).google;
 
-  const { Geocoder, GeocoderStatus } = await google.maps.importLibrary("geocoding");
+  const { Containment, ExtraGeocodeComputation, Geocoder, GeocoderLocationType, GeocoderStatus, SpatialRelationship } =
+    await google.maps.importLibrary("geocoding");
 
+  expect(Containment).toBeDefined();
+  expect(ExtraGeocodeComputation).toBeDefined();
   expect(Geocoder).toBeDefined();
+  expect(GeocoderLocationType).toBeDefined();
   expect(GeocoderStatus).toBeDefined();
+  expect(SpatialRelationship).toBeDefined();
 });
 
 test("can dynamically import geometry classes", async () => {

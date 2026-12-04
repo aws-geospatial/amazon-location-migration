@@ -1,5 +1,7 @@
 ## Supported Google APIs - Directions
 
+For the newer `Route.computeRoutes` and `RouteMatrix.computeRouteMatrix` APIs that replace these legacy services, see [Routes](routes.md).
+
 ### [DirectionsService class](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/directions#DirectionsService)
 
 | [Methods](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/directions#DirectionsService-Methods) | Supported          | Notes                                                                       |
@@ -137,3 +139,22 @@
 | [duration_in_traffic](https://developers.google.com/maps/documentation/javascript/reference/distance-matrix#DistanceMatrixResponseElement.duration_in_traffic) | :x:                |       |
 | [fare](https://developers.google.com/maps/documentation/javascript/reference/distance-matrix#DistanceMatrixResponseElement.fare)                               | :x:                |       |
 | [status](https://developers.google.com/maps/documentation/javascript/reference/distance-matrix#DistanceMatrixResponseElement.status)                           | :white_check_mark: |       |
+
+### Errors
+
+When an Amazon Location request fails, the promise-based APIs reject with a Google error class instead of a plain object, and callback-based APIs pass the matching status to the callback. Each error has a `code`, an `endpoint` (a `MapsNetworkErrorEndpoint`) and a `status` property equal to `code`. `status` isn't part of Google's API: it keeps code that read `error.status` from earlier versions of this SDK working.
+
+| AWS SDK error                                              | Google error class | PlacesService, AutocompleteService | DirectionsService  | DistanceMatrixService | Geocoder           | Place, AutocompleteSuggestion, Route, RouteMatrix |
+| ---------------------------------------------------------- | ------------------ | ---------------------------------- | ------------------ | --------------------- | ------------------ | ------------------------------------------------- |
+| `ValidationException` (HTTP 400)                           | `MapsRequestError` | `INVALID_REQUEST`                  | `INVALID_REQUEST`  | `INVALID_REQUEST`     | `INVALID_REQUEST`  | `INVALID_ARGUMENT`                                |
+| `AccessDeniedException`, `UnauthorizedException` (401/403) | `MapsRequestError` | `REQUEST_DENIED`                   | `REQUEST_DENIED`   | `REQUEST_DENIED`      | `REQUEST_DENIED`   | `PERMISSION_DENIED`                               |
+| `ResourceNotFoundException` (HTTP 404)                     | `MapsRequestError` | `NOT_FOUND`                        | `NOT_FOUND`        | `INVALID_REQUEST`     | `ZERO_RESULTS`     | `NOT_FOUND`                                       |
+| Other client faults (HTTP 4xx)                             | `MapsRequestError` | `UNKNOWN_ERROR`                    | `UNKNOWN_ERROR`    | `UNKNOWN_ERROR`       | `UNKNOWN_ERROR`    | `UNKNOWN`                                         |
+| `ThrottlingException` (HTTP 429)                           | `MapsRequestError` | `OVER_QUERY_LIMIT`                 | `OVER_QUERY_LIMIT` | `OVER_QUERY_LIMIT`    | `OVER_QUERY_LIMIT` | `RESOURCE_EXHAUSTED`                              |
+| `InternalServerException` and other server faults (5xx)    | `MapsServerError`  | `UNKNOWN_ERROR`                    | `UNKNOWN_ERROR`    | `UNKNOWN_ERROR`       | `UNKNOWN_ERROR`    | `INTERNAL` (`UNAVAILABLE` for HTTP 503)           |
+| No response (failed fetch, timeout, aborted request)       | `MapsNetworkError` | `UNKNOWN_ERROR`                    | `UNKNOWN_ERROR`    | `UNKNOWN_ERROR`       | `ERROR`            | `UNAVAILABLE`                                     |
+| Any other error                                            | `MapsServerError`  | `UNKNOWN_ERROR`                    | `UNKNOWN_ERROR`    | `UNKNOWN_ERROR`       | `UNKNOWN_ERROR`    | `UNKNOWN`                                         |
+
+The `endpoint` is `DIRECTIONS_ROUTE` for `DirectionsService.route` and `Route.computeRoutes`, `DISTANCE_MATRIX` for `DistanceMatrixService.getDistanceMatrix` and `RouteMatrix.computeRouteMatrix`, `GEOCODER_GEOCODE` for `Geocoder.geocode`, `PLACES_AUTOCOMPLETE` for `AutocompleteService` and `AutocompleteSuggestion`, and `PLACES_GET_PLACE`, `PLACES_SEARCH_TEXT` or `PLACES_NEARBY_SEARCH` for `Place.fetchFields`, `Place.searchByText` and `Place.searchNearby`.
+
+`DirectionsService.route` and `DistanceMatrixService.getDistanceMatrix` don't call their callback when a request fails. If an origin, destination or waypoint can't be found, they reject with a `MapsServerError` with code `UNKNOWN_ERROR`.

@@ -1,0 +1,39 @@
+<html>
+  <head>
+    <title>Route Matrix Example - Migration SDK</title>
+    <link rel="stylesheet" type="text/css" href="../../shared/style.css" />
+    <style>
+      #matrix-panel {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        background-color: #fff;
+        padding: 8px;
+        border: 1px solid #999;
+        font-family: "Roboto", "sans-serif";
+        font-size: 13px;
+      }
+      #matrix th,
+      #matrix td {
+        padding: 4px 8px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+      }
+    </style>
+
+    <!-- Client logic example -->
+    <script type="module" src="./example.js"></script>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="matrix-panel">
+      <b>Driving time and distance from each depot to each stop</b>
+      <table id="matrix"></table>
+    </div>
+
+    <!-- Migration script import -->
+    <script src="../../../dist/amazonLocationMigrationSDK.js?region={{REGION}}&apiKey={{AMAZON_LOCATION_API_KEY}}"></script>
+  </body>
+</html>

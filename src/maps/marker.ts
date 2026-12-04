@@ -11,9 +11,11 @@ import {
   MigrationEvent,
   MigrationLatLng,
 } from "../common";
+import { MigrationPinElement } from "./pin_element";
 
 class MigrationMarker {
   #marker: Marker;
+  #map = null;
   #clickable: boolean = true;
   #label: string | google.maps.MarkerLabel | null = null;
 
@@ -25,9 +27,19 @@ class MigrationMarker {
     // - HTML-based marker
     // - custom graphic file
     // - inline SVG
-    // - does not support any customization that uses PinElement
+    // - PinElement (either the PinElement itself or its element)
     if (options.content) {
-      if (options.content instanceof HTMLElement || options.content instanceof SVGElement) {
+      if (options.content instanceof MigrationPinElement) {
+        maplibreOptions.element = this._wrapPinElement(options.content.element);
+        // The pin's tip is at the bottom center
+        maplibreOptions.anchor = "bottom";
+      } else if (
+        options.content instanceof HTMLElement &&
+        options.content.classList.contains("migration-pin-element")
+      ) {
+        maplibreOptions.element = this._wrapPinElement(options.content);
+        maplibreOptions.anchor = "bottom";
+      } else if (options.content instanceof HTMLElement || options.content instanceof SVGElement) {
         maplibreOptions.element = options.content;
       } else if (typeof options.content === "string") {
         const img = new Image();
@@ -256,9 +268,20 @@ class MigrationMarker {
   setMap(map) {
     if (map !== null && map !== undefined) {
       this.#marker.addTo(map._getMap());
+      this.#map = map;
     } else {
       this.#marker.remove();
+      this.#map = null;
     }
+  }
+
+  // AdvancedMarkerElement exposes the map as a property, e.g. marker.map = null removes the marker
+  get map() {
+    return this.#map;
+  }
+
+  set map(map) {
+    this.setMap(map);
   }
 
   setVisible(visible) {
@@ -491,6 +514,14 @@ class MigrationMarker {
   }
 
   // Internal method for manually getting the private #marker property
+  // The pin element sets its own inline position so its glyph can be placed over the balloon, which would
+  // override the absolute position MapLibre gives marker elements, so it goes in a plain container instead
+  _wrapPinElement(pinElement: HTMLElement) {
+    const container = document.createElement("div");
+    container.appendChild(pinElement);
+    return container;
+  }
+
   _getMarker() {
     return this.#marker;
   }

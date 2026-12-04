@@ -116,3 +116,7 @@
 | [maxResultCount](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/place#SearchNearbyRequest.maxResultCount)             | :white_check_mark: |       |
 | [rankPreference](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/place#SearchNearbyRequest.rankPreference)             | :x:                |       |
 | [region](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/place#SearchNearbyRequest.region)                             | :white_check_mark: |       |
+
+### Errors
+
+When an Amazon Location request fails, `Place.fetchFields`, `Place.searchByText` and `Place.searchNearby` reject with a `MapsRequestError` (client errors and throttling), `MapsServerError` (server errors) or `MapsNetworkError` (no response). The `code` is a `google.maps.RPCStatus` value such as `INVALID_ARGUMENT`, `PERMISSION_DENIED`, `NOT_FOUND` or `RESOURCE_EXHAUSTED`, and the `endpoint` is `PLACES_GET_PLACE`, `PLACES_SEARCH_TEXT` or `PLACES_NEARBY_SEARCH`. See the [full mapping](directions.md#errors).

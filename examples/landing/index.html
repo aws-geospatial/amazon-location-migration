@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Location Migration SDK - Examples</title>
+
+    <!-- Design System Styles -->
+    <link rel="stylesheet" href="../shared/styles/variables.css" />
+    <link rel="stylesheet" href="../shared/styles/base.css" />
+    <link rel="stylesheet" href="../shared/styles/components.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-content">
+        <div>
+          <h1 class="header-title"><span class="header-logo">Amazon Location</span> Migration SDK</h1>
+          <p class="header-subtitle">Seamlessly migrate from Google Maps to Amazon Location Service</p>
+        </div>
+        <div class="header-links">
+          <a
+            href="https://github.com/aws-geospatial/amazon-location-migration"
+            target="_blank"
+            class="btn btn-outline btn-inverse"
+          >
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Introduction Section -->
+      <section class="section section-intro">
+        <div class="container">
+          <div class="intro-content">
+            <h2 class="section-title">Interactive Examples</h2>
+            <p class="section-subtitle">
+              Explore side-by-side comparisons of Google Maps and Amazon Location Service. Each example demonstrates how
+              the same code works with both services using our migration SDK.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Examples Section -->
+      <section class="section section-examples">
+        <div class="container">
+          <div class="examples-header">
+            <h3 class="examples-category-title">Vanilla JavaScript Examples</h3>
+            <p class="examples-category-description">Simple, framework-agnostic examples using pure JavaScript</p>
+          </div>
+
+          <div class="grid grid-3" id="examples-grid">
+            <!-- Basic Map Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Maps</span>
+                  <span class="badge badge-secondary">Basic</span>
+                </div>
+                <h4 class="card-title">Basic Map</h4>
+                <p class="card-description">
+                  A simple map centered on a location. Perfect starting point to understand the SDK basics.
+                </p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/basicMap/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/basicMap/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Markers Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Markers</span>
+                  <span class="badge badge-secondary">Basic</span>
+                </div>
+                <h4 class="card-title">Markers</h4>
+                <p class="card-description">Add custom markers to your map with icons and interactive popups.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/markers/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/markers/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Autocomplete Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Search</span>
+                  <span class="badge badge-secondary">Intermediate</span>
+                </div>
+                <h4 class="card-title">Autocomplete</h4>
+                <p class="card-description">Search for places with intelligent autocomplete suggestions as you type.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/autoComplete/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/autoComplete/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Nearby Search Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Search</span>
+                  <span class="badge badge-secondary">Intermediate</span>
+                </div>
+                <h4 class="card-title">Nearby Search</h4>
+                <p class="card-description">Find places near a location using proximity search capabilities.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/nearbySearch/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/nearbySearch/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Directions Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Routing</span>
+                  <span class="badge badge-secondary">Intermediate</span>
+                </div>
+                <h4 class="card-title">Directions</h4>
+                <p class="card-description">Calculate routes between locations with turn-by-turn directions.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/directions/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/directions/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Optimize Waypoints Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Routing</span>
+                  <span class="badge badge-secondary">Advanced</span>
+                </div>
+                <h4 class="card-title">Optimize Waypoints</h4>
+                <p class="card-description">Calculate the most efficient route through multiple waypoints.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/optimizeWaypoints/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/optimizeWaypoints/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- New Places API Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Places</span>
+                  <span class="badge badge-success">New API</span>
+                </div>
+                <h4 class="card-title">New Places API</h4>
+                <p class="card-description">Use the latest Google Places API with text search functionality.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/newPlaces/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/newPlaces/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- New Places Nearby Search Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Places</span>
+                  <span class="badge badge-success">New API</span>
+                </div>
+                <h4 class="card-title">New Places Nearby</h4>
+                <p class="card-description">Nearby search using the new Google Places API with enhanced results.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/newPlacesNearbySearch/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/newPlacesNearbySearch/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- NPM Loader Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Integration</span>
+                  <span class="badge badge-secondary">Build Tools</span>
+                </div>
+                <h4 class="card-title">NPM Loader</h4>
+                <p class="card-description">Load the SDK via NPM for modern JavaScript build workflows.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/npmLoader/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/npmLoader/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Advanced Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Full Featured</span>
+                  <span class="badge badge-secondary">Advanced</span>
+                </div>
+                <h4 class="card-title">Advanced</h4>
+                <p class="card-description">A comprehensive example combining maps, search, places, and directions.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/advanced/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/advanced/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Routes Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Routes</span>
+                  <span class="badge badge-success">New API</span>
+                </div>
+                <h4 class="card-title">Routes</h4>
+                <p class="card-description">
+                  Compute a route with the Route class and draw it with lettered pin markers.
+                </p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/routes/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/routes/google.html" target="_blank" class="btn btn-outline btn-sm"> Google Maps </a>
+              </div>
+            </div>
+
+            <!-- Route Matrix Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Routes</span>
+                  <span class="badge badge-success">New API</span>
+                </div>
+                <h4 class="card-title">Route Matrix</h4>
+                <p class="card-description">
+                  Compare driving times and distances from several depots to several stops.
+                </p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/routeMatrix/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/routeMatrix/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Autocomplete Data Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Places</span>
+                  <span class="badge badge-success">New API</span>
+                </div>
+                <h4 class="card-title">Autocomplete Data</h4>
+                <p class="card-description">
+                  Build your own autocomplete with AutocompleteSuggestion and session tokens.
+                </p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/autocompleteData/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/autocompleteData/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Shapes Example -->
+            <div class="card example-card">
+              <div class="card-image" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%)"></div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">Maps</span>
+                  <span class="badge badge-secondary">Shapes</span>
+                </div>
+                <h4 class="card-title">Shapes</h4>
+                <p class="card-description">Draw polygons with holes, rectangles, and styled pin markers.</p>
+              </div>
+              <div class="card-footer">
+                <a href="../vanilla/shapes/index.html" target="_blank" class="btn btn-primary btn-sm">
+                  Amazon Location
+                </a>
+                <a href="../vanilla/shapes/google.html" target="_blank" class="btn btn-outline btn-sm"> Google Maps </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- React Examples Section -->
+          <div class="examples-header" style="margin-top: var(--space-3xl)">
+            <h3 class="examples-category-title">React Examples</h3>
+            <p class="examples-category-description">
+              Full-featured React applications showcasing real-world use cases
+            </p>
+          </div>
+
+          <div class="grid grid-3">
+            <!-- Delivery Dash Example -->
+            <div class="card example-card">
+              <div
+                class="card-image"
+                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 3rem;
+                  "
+                >
+                  🚚🤖
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="tag-group">
+                  <span class="badge badge-primary">React</span>
+                  <span class="badge badge-success">Game</span>
+                  <span class="badge badge-secondary">Advanced</span>
+                </div>
+                <h4 class="card-title">Delivery Dash</h4>
+                <p class="card-description">
+                  Interactive routing game - race against the robot's optimal route! Features waypoint optimization,
+                  places search, and animated racing.
+                </p>
+              </div>
+              <div class="card-footer">
+                <a href="../react/deliveryDash/" target="_blank" class="btn btn-primary btn-sm"> Amazon Location </a>
+                <a href="../react/deliveryDash/google.html" target="_blank" class="btn btn-outline btn-sm">
+                  Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

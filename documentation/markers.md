@@ -16,13 +16,30 @@
 
 ### [AdvancedMarkerElementOptions interface](https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#AdvancedMarkerElementOptions)
 
-| [Properties](https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#AdvancedMarkerElementOptions-Properties) | Supported          | Notes                                                             |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------- |
-| content                                                                                                                                      | :white_check_mark: | Does not support any customization that uses the PinElement class |
-| gmpDraggable                                                                                                                                 | :white_check_mark: |                                                                   |
-| map                                                                                                                                          | :white_check_mark: |                                                                   |
-| position                                                                                                                                     | :white_check_mark: | Does not support altitude for markers                             |
-| title                                                                                                                                        | :white_check_mark: |                                                                   |
+| [Properties](https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#AdvancedMarkerElementOptions-Properties) | Supported          | Notes                                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| content                                                                                                                                      | :white_check_mark: | Accepts an `HTMLElement`, `SVGElement`, image URL string, or a [PinElement](#pinelement-class) (or its `element`) |
+| gmpDraggable                                                                                                                                 | :white_check_mark: |                                                                                                                   |
+| map                                                                                                                                          | :white_check_mark: |                                                                                                                   |
+| position                                                                                                                                     | :white_check_mark: | Does not support altitude for markers                                                                             |
+| title                                                                                                                                        | :white_check_mark: |                                                                                                                   |
+
+### [PinElement class](https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#PinElement)
+
+Available as `google.maps.marker.PinElement` and from `importLibrary("marker")`. Google's `PinElement` extends `HTMLElement`. The migration version is a plain class that renders an SVG balloon pin into its `element` property. Pass either the `PinElement` or `pinElement.element` as `AdvancedMarkerElement` `content`; the marker is anchored at the pin's tip. Code that appends the `PinElement` itself to the DOM (for example `parent.append(pin)`) needs to append `pin.element` instead.
+
+| [Properties](https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#PinElement-Properties) | Supported          | Notes                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------- |
+| background                                                                                                                 | :white_check_mark: | Default is a red similar to Google's pin                                                                |
+| borderColor                                                                                                                | :white_check_mark: |                                                                                                         |
+| glyphColor                                                                                                                 | :white_check_mark: | Applies to text glyphs and the default circle glyph                                                     |
+| glyphSrc                                                                                                                   | :white_check_mark: |                                                                                                         |
+| glyphText                                                                                                                  | :white_check_mark: |                                                                                                         |
+| scale                                                                                                                      | :white_check_mark: |                                                                                                         |
+| element                                                                                                                    | :white_check_mark: | Deprecated on Google, but this is the DOM element to use with the migration SDK                         |
+| glyph                                                                                                                      | :white_check_mark: | Deprecated on Google. Accepts a string, `URL` or `Element`. `glyphText` and `glyphSrc` take precedence. |
+
+Changing a property after construction re-renders the pin.
 
 ### [Marker class](https://developers.google.com/maps/documentation/javascript/reference/marker)
 

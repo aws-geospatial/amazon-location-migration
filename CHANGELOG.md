@@ -1,3 +1,23 @@
+# 2.1.0
+
+### ✨ Features and improvements
+
+- **Routes library**: Added `Route.computeRoutes` and `RouteMatrix.computeRouteMatrix`, which replace the `DirectionsService` and `DistanceMatrixService` that Google deprecated in February 2026. Includes `Route.createPolylines()` and `Route.createWaypointAdvancedMarkers()`. See [routes](documentation/routes.md) for supported options
+- **Autocomplete data API**: Added `AutocompleteSuggestion.fetchAutocompleteSuggestions` and `AutocompleteSessionToken`, with `PlacePrediction.toPlace()` returning a `Place`
+- **Shapes and markers**: Added `Polygon` (including holes), `Rectangle` and `PinElement`. Editing and dragging shapes on the map isn't supported; see [polygon](documentation/polygon.md) for a recommended alternative
+- **Errors**: Added `MapsRequestError`, `MapsServerError`, `MapsNetworkError` and `MapsNetworkErrorEndpoint`. Amazon Location errors are now converted to the matching Google error, with a Google status `code` and `endpoint`
+- **Enums**: Added 22 Google enums, including `BusinessStatus`, `PriceLevel`, `RankBy`, `TrafficModel`, `SymbolPath` and `CollisionBehavior`, so code that references them no longer fails. See the support table notes for which values take effect
+- Added `routes`, `routeMatrix`, `autocompleteData` and `shapes` examples
+
+### Changes in behavior
+
+- Promise-based APIs now reject with a `MapsRequestError`, `MapsServerError` or `MapsNetworkError` instead of a plain `{ status }` object. The `status` property is still set. `Place` methods report Google's RPC-style codes (for example `INVALID_ARGUMENT`), matching Google
+- Callback-based services now report specific statuses such as `REQUEST_DENIED` and `OVER_QUERY_LIMIT` instead of always `UNKNOWN_ERROR`
+
+### 🐛 Bug fixes
+
+- `AdvancedMarkerElement` now supports the `map` property, so `marker.map = null` removes the marker
+
 # 2.0.0
 
 ### Security and compatibility

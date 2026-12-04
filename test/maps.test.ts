@@ -10,6 +10,7 @@ import {
   MigrationControlPosition,
   MigrationLatLng,
   MigrationLatLngBounds,
+  RenderingType,
 } from "../src/common";
 
 // Mock maplibre because it requires a valid DOM container to create a Map
@@ -268,6 +269,12 @@ test("should set appropriate color-scheme for ColorScheme.FOLLOW_SYSTEM when dar
   expect(testMap).not.toBeNull();
   expect(Map).toHaveBeenCalledTimes(1);
   expect(Map).toHaveBeenCalledWith(expectedMaplibreOptions);
+});
+
+test("getRenderingType should return VECTOR", () => {
+  const testMap = new MigrationMap(null, {});
+
+  expect(testMap.getRenderingType()).toStrictEqual(RenderingType.VECTOR);
 });
 
 test("should return correct mapTypeId after being modified", () => {

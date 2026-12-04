@@ -10,7 +10,15 @@ import {
   SuggestRequest,
 } from "@aws-sdk/client-geo-places";
 
-import { LatLngToLngLat, MigrationLatLng, MigrationLatLngBounds, PlacesServiceStatus } from "../common";
+import {
+  convertAmazonErrorToGoogle,
+  LatLngToLngLat,
+  MapsNetworkErrorEndpoint,
+  MigrationLatLng,
+  MigrationLatLngBounds,
+  PLACES_SERVICE_ERROR_CODES,
+  PlacesServiceStatus,
+} from "../common";
 
 // We override/extend the base provided types for QueryAutocompletionRequest and AutocompletionRequest,
 // because of various inconsistencies in Google's documentation vs. implementation:
@@ -213,7 +221,11 @@ export class MigrationAutocompleteService {
       .catch((error) => {
         console.error(error);
 
-        callback([], PlacesServiceStatus.UNKNOWN_ERROR);
+        callback(
+          [],
+          convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.PLACES_AUTOCOMPLETE, PLACES_SERVICE_ERROR_CODES)
+            .code,
+        );
       });
   }
 
@@ -327,14 +339,18 @@ export class MigrationAutocompleteService {
         .catch((error) => {
           console.error(error);
 
+          const googleError = convertAmazonErrorToGoogle(
+            error,
+            MapsNetworkErrorEndpoint.PLACES_AUTOCOMPLETE,
+            PLACES_SERVICE_ERROR_CODES,
+          );
+
           // If a callback was given, invoke it before rejecting the promise
           if (callback) {
-            callback([], PlacesServiceStatus.UNKNOWN_ERROR);
+            callback([], googleError.code);
           }
 
-          reject({
-            status: PlacesServiceStatus.UNKNOWN_ERROR,
-          });
+          reject(googleError);
         });
     });
   }

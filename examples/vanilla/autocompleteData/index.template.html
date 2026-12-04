@@ -1,0 +1,53 @@
+<html>
+  <head>
+    <title>Autocomplete Data Example - Migration SDK</title>
+    <link rel="stylesheet" type="text/css" href="../../shared/style.css" />
+    <style>
+      #autocomplete-panel {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        width: 320px;
+        background-color: #fff;
+        padding: 8px;
+        border: 1px solid #999;
+        font-family: "Roboto", "sans-serif";
+        font-size: 14px;
+      }
+      #autocomplete-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px;
+      }
+      #predictions {
+        list-style: none;
+        margin: 4px 0;
+        padding: 0;
+      }
+      #predictions li {
+        padding: 6px 4px;
+        cursor: pointer;
+        border-bottom: 1px solid #eee;
+      }
+      #predictions li:hover {
+        background-color: #f0f0f0;
+      }
+    </style>
+
+    <!-- Client logic example -->
+    <script type="module" src="./example.js"></script>
+  </head>
+  <body>
+    <div id="autocomplete-panel">
+      <input id="autocomplete-input" type="text" placeholder="Search for a place" autocomplete="off" />
+      <ul id="predictions"></ul>
+      <div id="place-details"></div>
+    </div>
+    <div id="map"></div>
+
+    <!-- Migration script import -->
+    <script src="../../../dist/amazonLocationMigrationSDK.js?region={{REGION}}&apiKey={{AMAZON_LOCATION_API_KEY}}"></script>
+  </body>
+</html>

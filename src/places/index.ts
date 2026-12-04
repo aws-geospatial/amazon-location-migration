@@ -3,6 +3,7 @@
 
 export * from "./autocomplete_service";
 export * from "./autocomplete";
+export * from "./autocomplete_suggestion";
 export * from "./defines";
 export * from "./opening_hours";
 export * from "./place";

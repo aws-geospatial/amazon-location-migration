@@ -1,7 +1,7 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { GetPlaceResponse, SearchTextResultItem } from "@aws-sdk/client-geo-places";
+import { GetPlaceResponse, SearchTextResultItem, SuggestPlaceResult } from "@aws-sdk/client-geo-places";
 
 import parsePhoneNumber from "libphonenumber-js";
 
@@ -66,7 +66,7 @@ const convertPlacePlusCodeToPlusCode = (plusCode: google.maps.places.PlacePlusCo
   };
 };
 
-const convertAmazonCategoriesToGoogle = (place: GetPlaceResponse | SearchTextResultItem) => {
+const convertAmazonCategoriesToGoogle = (place: GetPlaceResponse | SearchTextResultItem | SuggestPlaceResult) => {
   let googleTypes = [];
   switch (place.PlaceType) {
     case "Country":

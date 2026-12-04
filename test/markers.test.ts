@@ -1160,3 +1160,28 @@ test("should return empty object for invalid icon object in _createIconElement",
 
   expect(result).toEqual({});
 });
+
+test("should add and remove marker through the map property", () => {
+  const testMap = new MigrationMap(null, {});
+  const testMarker = new MigrationMarker({});
+
+  expect(testMarker.map).toBeNull();
+
+  testMarker.map = testMap;
+
+  expect(testMarker.map).toBe(testMap);
+  expect(Marker.prototype.addTo).toHaveBeenCalledTimes(1);
+  expect(Marker.prototype.addTo).toHaveBeenCalledWith(testMap._getMap());
+
+  testMarker.map = null;
+
+  expect(testMarker.map).toBeNull();
+  expect(Marker.prototype.remove).toHaveBeenCalledTimes(1);
+});
+
+test("should set map property from map option", () => {
+  const testMap = new MigrationMap(null, {});
+  const testMarker = new MigrationMarker({ map: testMap });
+
+  expect(testMarker.map).toBe(testMap);
+});

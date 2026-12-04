@@ -19,3 +19,7 @@
 | [location](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/geocoder#GeocoderRequest.location)                           | :white_check_mark: |       |
 | [placeId](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/geocoder#GeocoderRequest.placeId)                             | :white_check_mark: |       |
 | [region](https://developers-dot-devsite-v2-prod.appspot.com/maps/documentation/javascript/reference/geocoder#GeocoderRequest.region)                               | :x:                |       |
+
+### Errors
+
+When an Amazon Location request fails, `Geocoder.geocode` rejects with a `MapsRequestError` (client errors and throttling), `MapsServerError` (server errors) or `MapsNetworkError` (no response), with a `GeocoderStatus` `code` and the `GEOCODER_GEOCODE` endpoint, and passes the same `GeocoderStatus` to the callback. A place ID that isn't found gives `ZERO_RESULTS`, and no response gives `ERROR`. See the [full mapping](directions.md#errors).

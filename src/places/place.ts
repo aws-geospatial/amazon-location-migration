@@ -14,11 +14,13 @@ import {
 } from "@aws-sdk/client-geo-places";
 
 import {
+  convertAmazonErrorToGoogle,
   LatLngToLngLat,
+  MapsNetworkErrorEndpoint,
   MigrationCircle,
   MigrationLatLng,
   MigrationLatLngBounds,
-  PlacesServiceStatus,
+  RPC_ERROR_CODES,
 } from "../common";
 import { AddressComponent } from "./defines";
 import { convertPlaceOpeningHoursToOpeningHours } from "./opening_hours";
@@ -184,9 +186,7 @@ export class MigrationPlace implements google.maps.places.Place {
         .catch((error) => {
           console.error(error);
 
-          reject({
-            status: PlacesServiceStatus.UNKNOWN_ERROR,
-          });
+          reject(convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.PLACES_GET_PLACE, RPC_ERROR_CODES));
         });
     });
   }
@@ -345,9 +345,7 @@ export class MigrationPlace implements google.maps.places.Place {
         .catch((error) => {
           console.error(error);
 
-          reject({
-            status: PlacesServiceStatus.UNKNOWN_ERROR,
-          });
+          reject(convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.PLACES_SEARCH_TEXT, RPC_ERROR_CODES));
         });
     });
   }
@@ -440,9 +438,7 @@ export class MigrationPlace implements google.maps.places.Place {
         .catch((error) => {
           console.error(error);
 
-          reject({
-            status: PlacesServiceStatus.UNKNOWN_ERROR,
-          });
+          reject(convertAmazonErrorToGoogle(error, MapsNetworkErrorEndpoint.PLACES_NEARBY_SEARCH, RPC_ERROR_CODES));
         });
     });
   }
