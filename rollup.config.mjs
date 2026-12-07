@@ -99,7 +99,8 @@ export default {
       browser: true,
     }),
     json(),
-    commonjs(),
+    // Keep the pre-v26 default so the bundle output does not change.
+    commonjs({ strictRequires: "auto" }),
     nodePolyfills({
       include: ["events"],
     }),

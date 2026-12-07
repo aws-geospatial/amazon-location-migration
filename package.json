@@ -115,6 +115,13 @@
   "overrides": {
     "@istanbuljs/load-nyc-config": {
       "argparse": "2.0.1"
+    },
+    "glob": "$glob",
+    "npm-run-all2": {
+      "minimatch": "^11.0.8"
+    },
+    "test-exclude": {
+      "minimatch": "^11.0.8"
     }
   },
   "dependencies": {
@@ -136,7 +143,7 @@
     "@eslint/js": "^9.39.2",
     "@googlemaps/js-api-loader": "^1.16.8",
     "@rollup/plugin-babel": "^6.0.3",
-    "@rollup/plugin-commonjs": "^25.0.2",
+    "@rollup/plugin-commonjs": "^29.1.0",
     "@rollup/plugin-json": "^6.0.0",
     "@rollup/plugin-node-resolve": "^15.1.0",
     "@types/geojson": "^7946.0.16",
@@ -147,7 +154,7 @@
     "@typescript-eslint/eslint-plugin": "^8.71.0",
     "@typescript-eslint/parser": "^8.71.0",
     "eslint": "^9.39.2",
-    "glob": "^14.0.2",
+    "glob": "^14.0.6",
     "husky": "^8.0.3",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
