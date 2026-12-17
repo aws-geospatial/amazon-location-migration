@@ -46,6 +46,16 @@ echo "Installing Playwright and $BROWSER"
   ./node_modules/.bin/playwright install ${CI:+--with-deps} "$BROWSER"
 )
 
+# Headless Firefox on Linux has no WebGL, which MapLibre needs to draw the map,
+# so on Linux CI run Firefox headed on an Xvfb virtual display instead.
+if [[ "$BROWSER" == firefox && -n "${CI:-}" && "$(uname)" == Linux && -z "${DISPLAY:-}" ]]; then
+  Xvfb :99 -screen 0 1280x1024x24 >/dev/null 2>&1 &
+  XVFB_PID=$!
+  trap 'kill "$XVFB_PID" 2>/dev/null || true; rm -rf "$TMP_DIR"' EXIT
+  export DISPLAY=:99 HEADED=1
+  sleep 2
+fi
+
 cp "$REPO_ROOT/e2e/migration.e2e.mjs" "$TMP_DIR/"
 # --test-force-exit: exit as soon as the tests finish, even if a handle such as
 # a keep-alive socket is still open.
