@@ -56,6 +56,19 @@ export default [
     },
   },
   {
+    // The e2e suite runs in Node and passes functions to the browser page
+    files: ["e2e/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly",
+        URL: "readonly",
+        URLSearchParams: "readonly",
+        globalThis: "readonly",
+        google: "readonly",
+      },
+    },
+  },
+  {
     // Jest setup and transform files run as CommonJS
     files: ["setupFilesAfterEnv.js", "**/*.cjs"],
     languageOptions: {
