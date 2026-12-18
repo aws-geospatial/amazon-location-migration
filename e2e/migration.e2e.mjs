@@ -79,7 +79,9 @@ before(async () => {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 
-  browser = await { chromium, firefox, webkit }[BROWSER].launch();
+  // HEADED=1 runs a headed browser. scripts/run-e2e.sh sets it for Firefox on
+  // Linux CI, where headless Firefox has no WebGL, which MapLibre needs.
+  browser = await { chromium, firefox, webkit }[BROWSER].launch({ headless: process.env.HEADED !== "1" });
   page = await browser.newPage();
   page.on("console", (msg) => {
     if (msg.type() === "error") pageErrors.push(msg.text());
