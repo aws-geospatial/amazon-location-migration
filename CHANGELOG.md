@@ -1,3 +1,9 @@
+# 2.1.1
+
+### ✨ Features and improvements
+
+- Bumped development dependencies `semver` and `vite` [#247](https://github.com/aws-geospatial/amazon-location-migration/pull/247), [#248](https://github.com/aws-geospatial/amazon-location-migration/pull/248)
+
 # 2.1.0
 
 ### ✨ Features and improvements
